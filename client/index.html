@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪气象站</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌦️ 情绪气象站</h1>
+            <p class="subtitle">记录每一天的心情气候</p>
+        </header>
+
+        <main>
+            <section class="weather-bottle-section">
+                <h2>近期心情气象瓶</h2>
+                <div class="weather-bottle" id="weatherBottle">
+                    <div class="bottle-container">
+                        <div class="bottle-neck"></div>
+                        <div class="bottle-body">
+                            <div class="bubble-container" id="bubbleContainer"></div>
+                            <div class="rain-container" id="rainContainer"></div>
+                            <div class="cloud-container" id="cloudContainer"></div>
+                            <div class="sun-container" id="sunContainer"></div>
+                        </div>
+                    </div>
+                    <div class="bottle-stats" id="bottleStats"></div>
+                </div>
+            </section>
+
+            <section class="mood-input-section">
+                <h2>记录今日心情</h2>
+                <div class="today-status" id="todayStatus" style="display: none;"></div>
+                
+                <form id="moodForm" style="display: none;">
+                    <div class="weather-selector">
+                        <p class="selector-label">今天的心情像什么天气？</p>
+                        <div class="weather-options">
+                            <label class="weather-option">
+                                <input type="radio" name="weather" value="sunny" required>
+                                <span class="weather-icon">☀️</span>
+                                <span class="weather-label">晴天</span>
+                                <span class="weather-desc">开心、愉悦</span>
+                            </label>
+                            <label class="weather-option">
+                                <input type="radio" name="weather" value="cloudy">
+                                <span class="weather-icon">⛅</span>
+                                <span class="weather-label">多云</span>
+                                <span class="weather-desc">平淡、普通</span>
+                            </label>
+                            <label class="weather-option">
+                                <input type="radio" name="weather" value="rainy">
+                                <span class="weather-icon">🌧️</span>
+                                <span class="weather-label">雨天</span>
+                                <span class="weather-desc">低落、难过</span>
+                            </label>
+                            <label class="weather-option">
+                                <input type="radio" name="weather" value="stormy">
+                                <span class="weather-icon">⛈️</span>
+                                <span class="weather-label">暴风雨</span>
+                                <span class="weather-desc">愤怒、焦虑</span>
+                            </label>
+                            <label class="weather-option">
+                                <input type="radio" name="weather" value="snowy">
+                                <span class="weather-icon">❄️</span>
+                                <span class="weather-label">雪天</span>
+                                <span class="weather-desc">平静、祥和</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="note-input">
+                        <label for="note">今日心情记录（可选）</label>
+                        <textarea id="note" name="note" rows="3" placeholder="写下今天想说的话..."></textarea>
+                    </div>
+
+                    <div class="share-option">
+                        <label class="share-checkbox-label">
+                            <input type="checkbox" id="share_to_community" name="share_to_community">
+                            <span>匿名分享到心情圈（仅统计，不含文字）</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">保存今日心情</button>
+                </form>
+            </section>
+
+            <section class="history-section">
+                <h2>历史心情报告</h2>
+                <div class="month-selector">
+                    <label for="monthSelect">选择月份：</label>
+                    <select id="monthSelect">
+                        <option value="">请选择</option>
+                    </select>
+                    <button id="viewReportBtn">查看报告</button>
+                </div>
+                
+                <div id="historyReport" style="display: none;">
+                    <div class="report-summary" id="reportSummary"></div>
+                    <div class="report-calendar" id="reportCalendar"></div>
+                    <div class="export-section" style="margin-top: 20px; text-align: center;">
+                        <button id="exportWallpaperBtn" class="submit-btn" style="width: auto; padding: 12px 30px;">📱 导出为手机壁纸</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="trend-warning-section" id="trendWarningSection" style="display: none;">
+                <h2>⚠️ 情绪预警</h2>
+                <div class="warning-content" id="warningContent"></div>
+            </section>
+
+            <section class="community-section">
+                <h2>🌍 心情分享圈</h2>
+                <div class="profile-setup" id="profileSetup" style="display: none;">
+                    <p>设置个人信息后可查看同城/同龄人的心情概览：</p>
+                    <div class="profile-form">
+                        <select id="citySelect">
+                            <option value="">选择城市</option>
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="广州">广州</option>
+                            <option value="深圳">深圳</option>
+                            <option value="杭州">杭州</option>
+                            <option value="南京">南京</option>
+                            <option value="成都">成都</option>
+                            <option value="武汉">武汉</option>
+                            <option value="西安">西安</option>
+                            <option value="重庆">重庆</option>
+                            <option value="天津">天津</option>
+                            <option value="苏州">苏州</option>
+                            <option value="青岛">青岛</option>
+                            <option value="厦门">厦门</option>
+                            <option value="长沙">长沙</option>
+                            <option value="郑州">郑州</option>
+                        </select>
+                        <select id="ageGroupSelect">
+                            <option value="">选择年龄段</option>
+                            <option value="18-24">18-24岁</option>
+                            <option value="25-34">25-34岁</option>
+                            <option value="35-44">35-44岁</option>
+                            <option value="45-54">45-54岁</option>
+                            <option value="55+">55岁以上</option>
+                        </select>
+                        <button id="saveProfileBtn">保存</button>
+                    </div>
+                </div>
+                <div class="community-content" id="communityContent" style="display: none;">
+                    <div class="community-filter">
+                        <label>
+                            <input type="radio" name="filter" value="city" checked> 同城
+                        </label>
+                        <label>
+                            <input type="radio" name="filter" value="age"> 同龄
+                        </label>
+                        <label>
+                            <input type="radio" name="filter" value="all"> 全国
+                        </label>
+                    </div>
+                    <div class="community-overview" id="communityOverview"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>情绪气象站 - 用心记录每一天</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
